@@ -11,6 +11,12 @@ async function next(page) {
   await page.getByRole("button", { name: /next step/i }).click();
 }
 
+async function waitForAnimations(page) {
+    await page.evaluate(() => 
+    Promise.all(document.getAnimations().map((animation) => animation.finished))
+    );
+}
+
 test.beforeEach(async ({ page }) => {
   await page.goto("./");
 });
@@ -81,12 +87,14 @@ test("respects reduced motion", async ({ page }) => {
 
 test.describe("accessibility", () => {
   test("first step has no violations", async ({ page }) => {
+    await waitForAnimations(page);
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations).toEqual([]);
   });
 
   test("first step with errors has no violations", async ({ page }) => {
     await next(page);
+    await waitForAnimations(page);
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations).toEqual([]);
   });
