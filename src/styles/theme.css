@@ -1,9 +1,9 @@
 @theme {
   --color-white: hsl(0, 100%, 100%);
   --color-black: hsl(0, 0%, 0%);
-  --color-grey-500: hsl(231, 11%, 63%);
+  --color-grey-500: hsl(231, 11%, 46%);
   --color-orange-300: hsl(23, 100%, 75%);
-  --color-red-500: hsl(354, 84%, 57%);
+  --color-red-500: hsl(354, 84%, 47%);
   --color-red-450: hsl(353, 76%, 65%);
   --color-red-400: hsl(354, 91%, 74%);
   --color-purple-600: hsl(243, 100%, 62%);

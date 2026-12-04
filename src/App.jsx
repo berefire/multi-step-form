@@ -26,6 +26,7 @@ function App() {
 
   return (
     <main className="flex min-h-dvh flex-col bg-blue-100">
+      <h1 className="sr-only">Multi-Step subscription form</h1>
       <div
         className={`flex-1 md:grid md:place-items-center md:p-6 ${
           form.isComplete ? "" : "pb-32 md:pb-6"

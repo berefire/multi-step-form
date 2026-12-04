@@ -1,4 +1,4 @@
-function Attribution({colorText="text-slate-500", colorLink="text-blue-800"}) {
+function Attribution({colorText="text-slate-600", colorLink="text-blue-800"}) {
   return (
     <footer className={`text-center text-xs ${colorText}`}>
       Challenge by{' '}
