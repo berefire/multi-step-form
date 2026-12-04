@@ -26,6 +26,7 @@ function Summary({ plan, billing, selectedAddOns, onChangePlan }) {
             </p>
             <button
               type="button"
+              aria-label="Change plan"
               onClick={onChangePlan}
               className="cursor-pointer text-sm text-gray-500 underline hover:text-purple-600 focus-ring"
             >
