@@ -8,7 +8,7 @@ const INITIAL_DATA = {
     phone: "",
     plan: PLANS[0].id,
     billing: "monthly",
-    addOns: [ "online-service", "larger-storage"],
+    addOns: [],
 };
 
 const LAST_STEP = 3;
@@ -53,7 +53,7 @@ export function useMultiStepForm(){
         }
         setDirection("forward");
         setStep((prev) => Math.min(prev + 1, THANK_YOU_STEP));
-        return null;
+        return [];
     }
 
     return {
