@@ -1,6 +1,20 @@
 # Frontend Mentor - Multi-step form solution
 
-This is a solution to the [Multi-step form challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/multistep-form-YVAnSdqQBJ). Frontend Mentor challenges help you improve your coding skills by building realistic projects. 
+![GitHub last commit](https://img.shields.io/github/last-commit/berefire/multi-step-form)
+![Repo size](https://img.shields.io/github/repo-size/berefire/multi-step-form)
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Storybook](https://img.shields.io/badge/Storybook-FF4785?style=for-the-badge&logo=storybook&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)
+![Testing Library](https://img.shields.io/badge/Testing_Library-E33332?style=for-the-badge&logo=testinglibrary&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)
+[![Frontend Mentor](https://img.shields.io/badge/Frontend%20Mentor-3e54a3?style=for-the-badge&logo=frontendmentor&logoColor=white)](https://www.frontendmentor.io/)
+![Build Tool - Vite](https://img.shields.io/badge/Build%20Tool-Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Accessibility](https://img.shields.io/badge/Accessibility-WCAG%20AA-0052cc?style=for-the-badge)
+
+This is a solution to the [Multi-step form challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/multistep-form-YVAnSdqQBJ). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
 ## Table of contents
 
@@ -17,11 +31,11 @@ This is a solution to the [Multi-step form challenge on Frontend Mentor](https:/
 - [Author](#author)
 - [Acknowledgments](#acknowledgments)
 
-**Note: Delete this note and update the table of contents based on what sections you keep.**
-
-## Overview
+## 📖Overview
 
 ### The challenge
+
+Users should be able to:
 
 Users should be able to:
 
@@ -35,95 +49,127 @@ Users should be able to:
   - The email address is not formatted correctly
   - A step is submitted, but no selection has been made
 
-### Screenshot
+> A plan is always selected by default (Arcade), and add-ons are optional, so the "no selection" case can't happen in this solution.
 
-![](./screenshot.jpg)
+### 📸Screenshot
 
-Add a screenshot of your solution. The easiest way to do this is to use Firefox to view your project, right-click the page and select "Take a Screenshot". You can choose either a full-height screenshot or a cropped one based on how long the page is. If it's very long, it might be best to crop it.
+#### Mobile
 
-Alternatively, you can use a tool like [FireShot](https://getfireshot.com/) to take the screenshot. FireShot has a free option, so you don't need to purchase it. 
+| _Personal info_ | _Select plan_ | _Summary_ |
+| ------ | ------ | -------- |
+| ![Mobile personal info](./docs/screenshots/mobile-personal-info.png) | ![Mobile select plan](./docs/screenshots/mobile-select-plan.png) | ![Mobile summary](./docs/screenshots/mobile-summary.png) |
 
-Then crop/optimize/edit your image however you like, add it to your project, and update the file path in the image above.
+#### Desktop
 
-**Note: Delete this note and the paragraphs above when you add your screenshot. If you prefer not to add a screenshot, feel free to remove this entire section.**
+| _Personal info_ | _Select plan_ | _Summary_ |
+| ------ | ------ | -------- |
+| ![Desktop personal info](./docs/screenshots/desktop-personal-info.png) | ![Desktop select plan](./docs/screenshots/desktop-select-plan.png) | ![Desktop summary](./docs/screenshots/desktop-summary.png) |
 
-### Links
+---
+
+### 🔗Links
 
 - Solution URL: [Add solution URL here](https://your-solution-url.com)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Live Site URL: [https://berefire.github.io/multi-step-form/](https://berefire.github.io/multi-step-form/)
 
-## My process
+---
+
+## 🧩My process
 
 ### Built with
 
-- Semantic HTML5 markup
-- CSS custom properties
-- Flexbox
-- CSS Grid
-- Mobile-first workflow
-- [React](https://reactjs.org/) - JS library
-- [Next.js](https://nextjs.org/) - React framework
-- [Styled Components](https://styled-components.com/) - For styles
+- [React](https://react.dev/) - JS library, with every step as a controlled component and all form state in one place
+- [Vite](https://vitejs.dev/) - build tool and dev server, with `base: '/multi-step-form/'` for GitHub Pages
+- [Tailwind CSS v4](https://tailwindcss.com/) - utility-first styling, with `@theme` color tokens, custom `focus-ring` / `focus-ring-within` utilities, and custom keyframes for step transitions
+- A custom `useMultiStepForm` hook - holds the step, form data, errors, and navigation logic, so `App` only renders the layout
+- [Storybook](https://storybook.js.org/) - for developing components in isolation, with CSF3 stories, `useArgs` for interactive controlled components, and `play` functions for keyboard interaction tests
+- [Vitest](https://vitest.dev/) + [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) - unit, hook, component, and integration tests, plus [vitest-axe](https://github.com/chaance/vitest-axe) for automated accessibility checks
+- [Playwright](https://playwright.dev/) + [@axe-core/playwright](https://github.com/dequelabs/axe-core-npm) - end-to-end tests on desktop and mobile viewports, including color contrast checks
+- The Web Animations API - for a validation "shake" that replays on every failed submit
+- Conventional Commits for commit message structure
 
-**Note: These are just examples. Delete this note and replace the list above with your own choices**
+---
 
-### What I learned
+### 💡What I learned
 
-Use this section to recap over some of your major learnings while working through this project. Writing these out and providing code samples of areas you want to highlight is a great way to reinforce your own knowledge.
+**Keeping state inside a step component loses it when the step unmounts.** My first version of `SelectPlan` stored the plan and billing period with its own `useState`. Moving to step 3 removed the component, and its state disappeared with it, so going back reset everything, and the summary couldn't see the choices at all. Lifting all form data into a single `useMultiStepForm` hook and making every step a controlled component (values in, callbacks out) fixed both problems at once.
 
-To see how you can add code snippets, see below:
+**A hidden native input can drive the styles of its whole card.** The plan cards and add-ons use a real `<input type="radio">` / `checkbox` hidden with `sr-only` inside a `<label>`, which gives keyboard support and screen reader announcements for free. Tailwind's `has-checked:` variant styles the card from the input's state, and a custom utility shows the focus ring on the card when the hidden input has keyboard focus:
 
-```html
-<h1>Some HTML code I'm proud of</h1>
-```
 ```css
-.proud-of-this-css {
-  color: papayawhip;
+@utility focus-ring-within {
+  &:has(:focus-visible) {
+    outline: 0.125em solid var(--focus-ring-color, currentColor);
+    outline-offset: 0.125em;
+  }
 }
 ```
-```js
-const proudOfThisFunc = () => {
-  console.log('🎉')
+
+**A `transform` on an ancestor changes what `position: fixed` is relative to.** During the step animation, the mobile navigation bar jumped up over the form and then snapped back to the bottom of the screen. The bar was inside the animated wrapper, and while that wrapper had a `transform`, it became the bar's containing block instead of the viewport. Moving `FormNavigation` outside the animated element fixed it.
+
+**`place-items-center` and `place-content-center` center different things.** On the thank-you screen, the icon and the text were pushed to the top and bottom of the card. `place-items-center` only centers each item inside its own grid row, and the rows were stretching to fill the height. `place-content-center` packs the rows together in the middle instead.
+
+**A `key` change is an easy way to replay a CSS animation.** Giving the step wrapper `key={form.step}` (and each price `key={billing}`) makes React create a new element on each change, so the entry animation runs again without any extra state. Every movement animation uses `motion-safe:`, and users who prefer reduced motion get a simple fade instead:
+
+```jsx
+className="motion-safe:animate-step-in motion-reduce:animate-fade-only"
+```
+
+**A `<button>` inside a `<form>` submits it unless told otherwise.** The "Change" link in the summary and the "Go Back" button would both submit the form and move **forward** without `type="button"`. My tests now render these components inside a real `<form>` to make sure that never comes back.
+
+**Tests with mocks can pass while the real app is broken.** The `AddOns` component tests passed, because they only checked that the `onToggle` mock was called. The integration test for `App` failed: the hook's initial data had two add-ons left over from testing, so clicking them **unselected** them. A hook test that checks the initial state now catches that kind of mistake directly.
+
+**jsdom can't check color contrast, but a real browser can.** Running axe through Playwright showed that two colors from the original design don't meet WCAG AA for small text: the cool gray (2.82:1) and the strawberry red (4.03:1). I kept their hue and saturation and only lowered the lightness in HSL, so they stay recognizably the same colors:
+
+```css
+@theme {
+  --color-grey-500: hsl(231 11% 46%); /* design: hsl(231 11% 63%) */
+  --color-red-500: hsl(354 84% 47%);  /* design: hsl(354 84% 57%) */
 }
 ```
 
-If you want more help with writing markdown, we'd recommend checking out [The Markdown Guide](https://www.markdownguide.org/) to learn more.
+---
 
-**Note: Delete this note and the content within this section and replace with your own learnings.**
+### 🚀Continued development
 
-### Continued development
+- **Exit animations** - steps animate in, but they disappear instantly. Animating the exit would need a library like Motion, because React removes the old step right away.
+- **Stronger phone validation** - the current regex accepts strings like `-------`, because it doesn't require digits. Counting the digits separately would close that gap.
+- **Clickable billing labels** - only the small switch toggles the billing period; making the words "Monthly" and "Yearly" clickable would match what many users expect.
+- **Fail loudly on bad input** - `formatPrice` treats any value that isn't `"monthly"` as yearly, which hid a bug earlier in the project. Throwing on unknown billing periods would surface that kind of mistake immediately.
+- **URLs per step** - adding React Router (with `HashRouter` for GitHub Pages) would let the browser's back button move between steps.
 
-Use this section to outline areas that you want to continue focusing on in future projects. These could be concepts you're still not completely comfortable with or techniques you found useful that you want to refine and perfect.
+---
 
-**Note: Delete this note and the content within this section and replace with your own plans for continued development.**
+### 📚Useful resources
 
-### Useful resources
+- [MDN - :has()](https://developer.mozilla.org/en-US/docs/Web/CSS/:has) - Explained how a parent can react to the state of a hidden child input, the base of the card focus and checked styles.
+- [MDN - Containing block](https://developer.mozilla.org/en-US/docs/Web/CSS/Containing_block) - Explained why a `transform` on an ancestor broke the fixed navigation bar during animations.
+- [MDN - prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) - Reference for respecting the user's motion settings.
+- [WAI-ARIA APG - Switch pattern](https://www.w3.org/WAI/ARIA/apg/patterns/switch/) - Reference for the billing toggle's `role="switch"` and `aria-checked`.
+- [Testing Library - Query priority](https://testing-library.com/docs/queries/about/#priority) - Why my tests find elements by role and accessible name, the same way assistive technology does.
+- [Playwright - Accessibility testing](https://playwright.dev/docs/accessibility-testing) - Setup for running axe checks in a real browser.
+- [WebAIM - Contrast Checker](https://webaim.org/resources/contrastchecker/) - Used to verify the adjusted colors.
 
-- [Example resource 1](https://www.example.com) - This helped me for XYZ reason. I really liked this pattern and will use it going forward.
-- [Example resource 2](https://www.example.com) - This is an amazing article which helped me finally understand XYZ. I'd recommend it to anyone still learning this concept.
+---
 
-**Note: Delete this note and replace the list above with resources that helped you during the challenge. These could come in handy for anyone viewing your solution or for yourself when you look back on this project in the future.**
+### 🤖AI Collaboration
 
-### AI Collaboration
+I used Claude throughout this project as a pair-programming partner: I wrote and applied the code myself, and Claude explained concepts, reviewed my components for accessibility and correctness, and proposed tests for me to review and adapt.
 
-Describe how you used AI tools (if any) during this project. This helps demonstrate your ability to work effectively with AI assistants.
+- **What worked well:** sharing screenshots next to my code made layout bugs much faster to solve, like the fixed navigation bar covering the form and the thank-you content not being centered. Pasting full test output was just as useful: the failure messages (an accessible name of `"Changeplan"`, or an add-on array that came back with the wrong item) pointed straight to the real causes.
+- **What didn't work as well at first:** some suggestions assumed things that weren't in my project, like theme color names I hadn't defined, and one Playwright locator was too broad and matched two prices at once. Running the code and the tests is what exposed those mistakes, so I learned to treat every suggestion as something to verify.
 
-- What tools did you use (e.g., ChatGPT, Claude, GitHub Copilot)?
-- How did you use them (e.g., debugging, generating boilerplate, brainstorming solutions)?
-- What worked well? What didn't?
+---
 
-**Note: Delete this note and the content above if you didn't use AI, or replace with your own experience.**
+## 👤Author
 
-## Author
+- Frontend Mentor - [@berefire](https://www.frontendmentor.io/profile/berefire)
+- GitHub - [@berefire](https://github.com/berefire)
 
-- Website - [Add your name here](https://www.your-site.com)
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
-- Twitter - [@yourusername](https://www.twitter.com/yourusername)
+---
 
-**Note: Delete this note and add/remove/edit lines above based on what links you'd like to share.**
+## 🙏Acknowledgments
 
-## Acknowledgments
+Thanks to Frontend Mentor for the challenge brief, and to Claude for the pair-programming support and code reviews.
 
-This is where you can give a hat tip to anyone who helped you out on this project. Perhaps you worked in a team or got some inspiration from someone else's solution. This is the perfect place to give them some credit.
-
-**Note: Delete this note and edit this section's content as necessary. If you completed this challenge by yourself, feel free to delete this section entirely.**
+---
