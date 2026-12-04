@@ -53,15 +53,21 @@ Users should be able to:
 
 #### Mobile
 
-| _Personal info_ | _Select plan_ | _Summary_ |
-| ------ | ------ | -------- |
-| ![Mobile personal info](./docs/screenshots/mobile-personal-info.png) | ![Mobile select plan](./docs/screenshots/mobile-select-plan.png) | ![Mobile summary](./docs/screenshots/mobile-summary.png) |
+| _Personal info_ | _Select plan_ | _Choose Add Ons_ | _Summary_ | _Thank you_ |
+| ------ | ------ | -------- | --------- | --------- |
+| ![Mobile personal info](./docs/screenshots/mobile-personal-info.png) | ![Mobile select plan](./docs/screenshots/mobile-select-plan.png) | ![Mobile add ons](./docs/screenshots/mobile-add-ons.png) | ![Mobile summary](./docs/screenshots/mobile-summary.png) | ![Mobile Thank you](./docs/screenshots/mobile-thankyou.png) |
+
+#### Tablet
+
+| _Personal info_ | _Select plan_ | _Choose Add Ons_ | _Summary_ | _Thank you_ |
+| ------ | ------ | -------- | --------- | --------- |
+| ![Tablet personal info](./docs/screenshots/tablet-personal-info.png) | ![Tablet select plan](./docs/screenshots/tablet-select-plan.png) | ![Tablet add ons](./docs/screenshots/tablet-add-ons.png) | ![Tablet summary](./docs/screenshots/tablet-summary.png) | ![Tablet Thank you](./docs/screenshots/tablet-thankyou.png) |
 
 #### Desktop
 
-| _Personal info_ | _Select plan_ | _Summary_ |
-| ------ | ------ | -------- |
-| ![Desktop personal info](./docs/screenshots/desktop-personal-info.png) | ![Desktop select plan](./docs/screenshots/desktop-select-plan.png) | ![Desktop summary](./docs/screenshots/desktop-summary.png) |
+| _Personal info_ | _Select plan_ | _Choose Add Ons_ | _Summary_ | _Thank you_ |
+| ------ | ------ | -------- | --------- | --------- |
+| ![Desktop personal info](./docs/screenshots/desktop-personal-info.png) | ![Desktop select plan](./docs/screenshots/desktop-select-plan.png) | ![Desktop add ons](./docs/screenshots/desktop-add-ons.png) | ![Desktop summary](./docs/screenshots/desktop-summary.png) | ![Desktop Thank you](./docs/screenshots/desktop-thankyou.png) |
 
 ---
 
