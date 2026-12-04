@@ -194,4 +194,23 @@ describe("useMultiStepForm", () => {
       expect(result.current.formData.addOns).toEqual([ADD_ONS[0].id]);
     });
   });
+
+  describe("goTo limits", () => {
+    it.each([
+      [-1, 0],
+      [7, 4],
+    ])("clamps %i to step %i", (target, expected) => {
+      const result = setup();
+
+      act(() => result.current.goTo(target));
+
+      expect(result.current.step).toBe(expected);
+    });
+
+    it.each([undefined, NaN, "2", 1.5])("throws for %s", (target) => {
+      const result = setup();
+
+      expect(() => act(() => result.current.goTo(target))).toThrow(TypeError);
+    });
+  });
 });
