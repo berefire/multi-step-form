@@ -8,7 +8,10 @@ const [online, storage] = ADD_ONS;
 
 async function fillPersonalInfo(user) {
   await user.type(screen.getByLabelText("Name"), "Stephen King");
-  await user.type(screen.getByLabelText("Email Address"), "stephenking@lorem.com");
+  await user.type(
+    screen.getByLabelText("Email Address"),
+    "stephenking@lorem.com",
+  );
   await user.type(screen.getByLabelText("Phone Number"), "+1 234 567 890");
 }
 
@@ -22,13 +25,16 @@ function currentStepLabel() {
 }
 
 describe("App", () => {
-    
   it("starts on the Personal info step", () => {
     render(<App />);
 
-    expect(screen.getByRole("heading", { name: "Personal info" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Personal info" }),
+    ).toBeInTheDocument();
     expect(currentStepLabel()).toHaveTextContent(/your info/i);
-    expect(screen.queryByRole("button", { name: /go back/i })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /go back/i }),
+    ).not.toBeInTheDocument();
   });
 
   it("shows errors and focuses the first invalid field on an empty submit", async () => {
@@ -39,7 +45,39 @@ describe("App", () => {
 
     expect(screen.getAllByText("This field is required")).toHaveLength(3);
     expect(screen.getByLabelText("Name")).toHaveFocus();
-    expect(screen.getByRole("heading", { name: "Personal info" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Personal info" }),
+    ).toBeInTheDocument();
+  });
+
+  it("blocks navigation and explains the error for an invalid email", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.type(screen.getByLabelText("Name"), "Stephen King");
+    await user.type(screen.getByLabelText("Email Address"), "not-an-email");
+    await user.type(screen.getByLabelText("Phone Number"), "+1 234 567 890");
+    await clickNext(user);
+
+    const email = screen.getByLabelText("Email Address");
+
+    // The specific message, connected to the field
+    expect(email).toBeInvalid();
+    expect(email).toHaveAccessibleDescription("Invalid email format");
+    expect(email).toHaveFocus();
+
+    // Only the email has an error
+    expect(
+      screen.queryByText("This field is required"),
+    ).not.toBeInTheDocument();
+
+    // Navigation is blocked
+    expect(
+      screen.getByRole("heading", { name: "Personal info" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "Select your plan" }),
+    ).not.toBeInTheDocument();
   });
 
   it("clears a field's error as soon as the user types in it", async () => {
@@ -60,7 +98,9 @@ describe("App", () => {
     await fillPersonalInfo(user);
     await user.keyboard("{Enter}");
 
-    expect(await screen.findByRole("heading", { name: "Select your plan" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Select your plan" }),
+    ).toBeInTheDocument();
     expect(currentStepLabel()).toHaveTextContent(/select plan/i);
   });
 
@@ -78,12 +118,18 @@ describe("App", () => {
     await clickNext(user);
 
     // Step 3: two add-ons
-    await user.click(screen.getByRole("checkbox", { name: new RegExp(online.name, "i") }));
-    await user.click(screen.getByRole("checkbox", { name: new RegExp(storage.name, "i") }));
+    await user.click(
+      screen.getByRole("checkbox", { name: new RegExp(online.name, "i") }),
+    );
+    await user.click(
+      screen.getByRole("checkbox", { name: new RegExp(storage.name, "i") }),
+    );
     await clickNext(user);
 
     // Step 4: summary
-    expect(screen.getByRole("heading", { name: "Finishing up" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Finishing up" }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/pro \(yearly\)/i)).toBeInTheDocument();
     expect(screen.getByText("+$180/yr")).toBeInTheDocument(); // 150 + 10 + 20
 
@@ -93,7 +139,9 @@ describe("App", () => {
     const thanks = await screen.findByRole("heading", { name: "Thank you!" });
     expect(thanks).toHaveFocus();
     expect(currentStepLabel()).toHaveTextContent(/summary/i);
-    expect(screen.queryByRole("button", { name: /go back/i })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /go back/i }),
+    ).not.toBeInTheDocument();
   });
 
   it("keeps the choices when going back", async () => {
@@ -109,7 +157,9 @@ describe("App", () => {
     await user.click(screen.getByRole("button", { name: /go back/i }));
 
     expect(screen.getByRole("radio", { name: /pro/i })).toBeChecked();
-    expect(screen.getByRole("switch", { name: /yearly billing/i })).toBeChecked();
+    expect(
+      screen.getByRole("switch", { name: /yearly billing/i }),
+    ).toBeChecked();
   });
 
   it('goes back to the plan step from the summary with "Change"', async () => {
@@ -120,18 +170,22 @@ describe("App", () => {
     await clickNext(user);
     await user.click(screen.getByRole("radio", { name: /pro/i }));
     await clickNext(user);
-    await user.click(screen.getByRole("checkbox", { name: new RegExp(online.name, "i") }));
+    await user.click(
+      screen.getByRole("checkbox", { name: new RegExp(online.name, "i") }),
+    );
     await clickNext(user);
 
     await user.click(screen.getByRole("button", { name: "Change plan" }));
 
-    expect(screen.getByRole("heading", { name: "Select your plan" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Select your plan" }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: /pro/i })).toBeChecked();
 
     // The add-on selection is kept too
     await clickNext(user);
     expect(
-      screen.getByRole("checkbox", { name: new RegExp(online.name, "i") })
+      screen.getByRole("checkbox", { name: new RegExp(online.name, "i") }),
     ).toBeChecked();
   });
 });
