@@ -8,6 +8,7 @@ function PersonalInfo({ data, errors, onChange }) {
     >
       <header className="flex flex-col gap-2">
         <h2
+          tabIndex={-1}
           id="personal-info-title"
           className="text-2xl md:text-[2rem] leading-[1.2] font-bold text-blue-950"
         >
@@ -25,6 +26,7 @@ function PersonalInfo({ data, errors, onChange }) {
           label="Name"
           placeholder="e.g. Stephen King"
           autoComplete="name"
+          required
           value={data.name}
           error={errors.name}
           onChange={(e) => onChange("name", e.target.value)}
@@ -36,6 +38,7 @@ function PersonalInfo({ data, errors, onChange }) {
           label="Email Address"
           placeholder="e.g. stephenking@lorem.com"
           autoComplete="email"
+          required
           value={data.email}
           error={errors.email}
           onChange={(e) => onChange("email", e.target.value)}
@@ -47,6 +50,7 @@ function PersonalInfo({ data, errors, onChange }) {
           type="tel"
           placeholder="e.g. +1 234 567 890"
           autoComplete="tel"
+          required
           value={data.phone}
           error={errors.phone}
           onChange={(e) => onChange("phone", e.target.value)}
