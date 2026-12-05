@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { PLANS } from "@/data/plans";
-import { validatePersonalInfo } from "@/utils/validation";
 
 const INITIAL_DATA = {
   name: "",
@@ -11,14 +10,15 @@ const INITIAL_DATA = {
   addOns: [],
 };
 
-const LAST_STEP = 3;
-const THANK_YOU_STEP = 4;
+export function useMultiStepForm(steps) {
+  const lastStep = steps.length - 1;
+  const thankYouStep = steps.length;
 
-export function useMultiStepForm() {
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState(INITIAL_DATA);
   const [errors, setErrors] = useState({});
   const [direction, setDirection] = useState("forward");
+  
 
   function updateField(field, value) {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -39,27 +39,30 @@ export function useMultiStepForm() {
     setStep((prev) => Math.max(prev - 1, 0));
   }
 
-  function goTo(target) {
-    if (!Number.isInteger(target)) {
-      throw new TypeError(
-        `goTo expected an integer step, but received: ${target}`,
-      );
-    }
-    const nextStep = Math.min(Math.max(target, 0), THANK_YOU_STEP);
-    setDirection(nextStep < step ? "back" : "forward");
-    setStep(nextStep);
+function goToStep(id) {
+  const target = steps.findIndex((item) => item.id === id);
+  if (target === -1) {
+    throw new Error(`Unknown step: "${id}"`);
   }
+  setDirection(target < step ? "back" : "forward");
+  setStep(target);
+}
 
   function next() {
-    if (step === 0) {
-      const newErros = validatePersonalInfo(formData);
-      setErrors(newErros);
-      const invalidFields = Object.keys(newErros);
+    const validate = steps[step]?.validate;
+    if (validate) {
+      const newErrors = validate(formData);
+      setErrors(newErrors);
+      const invalidFields = Object.keys(newErrors);
       if (invalidFields.length > 0) return invalidFields;
     }
     setDirection("forward");
-    setStep((prev) => Math.min(prev + 1, THANK_YOU_STEP));
+    setStep((prev) => Math.min(prev + 1, thankYouStep));
     return [];
+  }
+
+  function indexOf(id) {
+    return steps.findIndex((item) => item.id === id);
   }
 
   return {
@@ -67,12 +70,14 @@ export function useMultiStepForm() {
     formData,
     errors,
     direction,
+    currentStep: steps[step],
     isFirstStep: step === 0,
-    isLastStep: step === LAST_STEP,
-    isComplete: step === THANK_YOU_STEP,
+    isLastStep: step === lastStep,
+    isComplete: step === thankYouStep,
     goBack,
-    goTo,
+    goToStep,
     next,
+    indexOf,
     updateField,
     toggleAddOn,
   };

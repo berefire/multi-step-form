@@ -1,5 +1,6 @@
 import { renderHook, act } from "@testing-library/react";
 import { PLANS, ADD_ONS } from "@/data/plans";
+import { FORM_STEPS } from "@/steps/formSteps";
 import { useMultiStepForm } from "./useMultiStepForm";
 
 const VALID = {
@@ -8,8 +9,8 @@ const VALID = {
   phone: "+1 234 567 890",
 };
 
-function setup() {
-  return renderHook(() => useMultiStepForm()).result;
+function setup(steps = FORM_STEPS) {
+  return renderHook(() => useMultiStepForm(steps)).result;
 }
 
 function fillValidData(result) {
@@ -125,7 +126,7 @@ describe("useMultiStepForm", () => {
 
     it("does not validate on the other steps", () => {
       const result = setup();
-      act(() => result.current.goTo(1)); // personal info is still empty
+      act(() => result.current.goToStep("select-plan")); // personal info is still empty
 
       act(() => {
         result.current.next();
@@ -137,13 +138,16 @@ describe("useMultiStepForm", () => {
 
     it("never goes past the thank-you step", () => {
       const result = setup();
-      act(() => result.current.goTo(4));
+      act(() => result.current.goToStep("summary"));
 
       act(() => {
-        result.current.next();
+        result.current.next(); // summary → thank you
+      });
+      act(() => {
+        result.current.next(); // stays on thank you
       });
 
-      expect(result.current.step).toBe(4);
+      expect(result.current.step).toBe(FORM_STEPS.length);
       expect(result.current.isComplete).toBe(true);
     });
   });
@@ -151,7 +155,7 @@ describe("useMultiStepForm", () => {
   describe("goBack", () => {
     it("goes to the previous step with a backward direction", () => {
       const result = setup();
-      act(() => result.current.goTo(2));
+      act(() => result.current.goToStep("add-ons"));
 
       act(() => result.current.goBack());
 
@@ -168,15 +172,15 @@ describe("useMultiStepForm", () => {
     });
   });
 
-  describe("goTo", () => {
+  describe("goToStep", () => {
     it("sets the direction depending on the target step", () => {
       const result = setup();
 
-      act(() => result.current.goTo(3));
+      act(() => result.current.goToStep("summary"));
       expect(result.current.direction).toBe("forward");
       expect(result.current.isLastStep).toBe(true);
 
-      act(() => result.current.goTo(1));
+      act(() => result.current.goToStep("select-plan"));
       expect(result.current.direction).toBe("back");
     });
 
@@ -187,30 +191,62 @@ describe("useMultiStepForm", () => {
         result.current.toggleAddOn(ADD_ONS[0].id);
       });
 
-      act(() => result.current.goTo(3));
-      act(() => result.current.goTo(1));
+      act(() => result.current.goToStep("summary"));
+      act(() => result.current.goToStep("select-plan"));
 
       expect(result.current.formData.plan).toBe(PLANS[2].id);
       expect(result.current.formData.addOns).toEqual([ADD_ONS[0].id]);
     });
+
+    it.each(["unknown-step", undefined, 2])(
+      "throws for the unknown id %s",
+      (id) => {
+        const result = setup();
+
+        expect(() => act(() => result.current.goToStep(id))).toThrow(
+          "Unknown step",
+        );
+      },
+    );
+
+    it.each(["unknown-step", undefined, 2])(
+      "throws for the unknown id %s",
+      (id) => {
+        const result = setup();
+
+        expect(() => act(() => result.current.goToStep(id))).toThrow(
+          "Unknown step",
+        );
+      },
+    );
   });
 
-  describe("goTo limits", () => {
-    it.each([
-      [-1, 0],
-      [7, 4],
-    ])("clamps %i to step %i", (target, expected) => {
-      const result = setup();
+  describe("step configuration", () => {
+    it("uses the validation of the current step", () => {
+      const validate = vi.fn(() => ({ field: "Required" }));
+      const result = setup([{ id: "a", validate }, { id: "b" }]);
+      let invalidFields;
 
-      act(() => result.current.goTo(target));
+      act(() => {
+        invalidFields = result.current.next();
+      });
 
-      expect(result.current.step).toBe(expected);
+      expect(validate).toHaveBeenCalled();
+      expect(invalidFields).toEqual(["field"]);
+      expect(result.current.step).toBe(0);
     });
 
-    it.each([undefined, NaN, "2", 1.5])("throws for %s", (target) => {
-      const result = setup();
+    it("derives the limits from the number of steps", () => {
+      const result = setup([{ id: "a" }, { id: "b" }]);
 
-      expect(() => act(() => result.current.goTo(target))).toThrow(TypeError);
+      act(() => result.current.goToStep("b"));
+      expect(result.current.isLastStep).toBe(true);
+
+      act(() => {
+        result.current.next();
+      });
+      expect(result.current.step).toBe(2); // thank-you step = steps.length
+      expect(result.current.isComplete).toBe(true);
     });
   });
 });

@@ -1,8 +1,9 @@
 import StepIndicator from './StepIndicator';
 
 export default {
-    title: 'Components/StepIndicator',
-    component: StepIndicator,
+  title: "Components/StepIndicator",
+  component: StepIndicator,
+  args: { steps: ["Your info", "Select plan", "Add-ons", "Summary"] },
 };
 
 export const Step1 = { args: { currentStep: 0 } };

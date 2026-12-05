@@ -6,7 +6,7 @@ const LABELS = [ "Your Info", "Select Plan", "Add-Ons", "Summary"];
 
 describe("StepIndicator", ()  => {
     it("renders the four steps in order", () => {
-        render(<StepIndicator currentStep={0} />);
+        render(<StepIndicator steps={LABELS} currentStep={0} />);
 
         const items = screen.getAllByRole("listitem");
         expect(items).toHaveLength(4);
@@ -18,13 +18,13 @@ describe("StepIndicator", ()  => {
 
 describe("StepIndicator accessibility", () => {
     it("is exposed as a labelled navigation landmark", () => {
-        render(<StepIndicator currentStep={0} />);
+        render(<StepIndicator steps={LABELS} currentStep={0} />);
 
         expect(screen.getByRole("navigation", { name: /form progress/i })).toBeInTheDocument();
     });
 
     it.each([0, 1, 2, 3])('marks only step %i with aria-current="step"', (currentStep) => {
-        render(<StepIndicator currentStep={currentStep} />);
+        render(<StepIndicator steps={LABELS} currentStep={currentStep} />);
 
         const items = screen.getAllByRole("listitem");
         items.forEach((item, index) => {
@@ -37,7 +37,7 @@ describe("StepIndicator accessibility", () => {
     });
 
     it.each([0, 3])("has no detectable accessibility violations (step %i)", async (currentStep) => {
-        const { container } = render(<StepIndicator currentStep={currentStep} />);
+        const { container } = render(<StepIndicator steps={LABELS} currentStep={currentStep} />);
 
         expect(await axe(container)).toHaveNoViolations();
     });
