@@ -10,7 +10,7 @@ function Summary({ plan, billing, selectedAddOns, onChangePlan }) {
   return (
     <section aria-labelledby="summary-title" className="flex flex-col gap-6 md:gap-8">
       <header className="flex flex-col gap-2">
-        <h2 id="summary-title" className="text-2xl font-bold leading-[1.2] text-blue-950 md:text-[2rem]">
+        <h2 tabIndex={-1} id="summary-title" className="text-2xl font-bold leading-[1.2] text-blue-950 md:text-[2rem]">
           Finishing up
         </h2>
         <p className="text-base leading-normal text-gray-500">

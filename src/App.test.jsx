@@ -209,6 +209,21 @@ describe("App", () => {
       screen.getByRole("heading", { name: "Pick add-ons" }),
     ).toBeInTheDocument();
   });
+
+  it("moves focus to the heading of each new step", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+
+  // Not on page load
+  expect(screen.getByRole("heading", { name: "Personal info" })).not.toHaveFocus();
+
+  await fillPersonalInfo(user);
+  await clickNext(user);
+  expect(screen.getByRole("heading", { name: "Select your plan" })).toHaveFocus();
+
+  await user.click(screen.getByRole("button", { name: /go back/i }));
+  expect(screen.getByRole("heading", { name: "Personal info" })).toHaveFocus();
+});
 });
 
 describe("App accessibility", () => {

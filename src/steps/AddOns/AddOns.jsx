@@ -9,6 +9,7 @@ function AddOns({ selectedAddOns, billing, onToggle }) {
     >
       <header className="flex flex-col gap-2">
         <h2
+          tabIndex={-1}
           id="add-ons-title"
           className="text-2xl md:text-[2rem] leading-[1.2] font-bold text-blue-950"
         >

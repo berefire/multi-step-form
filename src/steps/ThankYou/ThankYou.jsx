@@ -15,9 +15,9 @@ function ThankYou() {
 
       <header className="flex flex-col items-center gap-2 md:gap-4">
         <h2
+          tabIndex={-1}
           id="thank-you-title"
           ref={headingRef}
-          tabIndex="-1"
           className="text-2xl md:text-[2rem] leading-[1.2] font-bold text-blue-950"
         >
           Thank you!
