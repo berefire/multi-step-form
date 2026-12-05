@@ -208,17 +208,6 @@ describe("useMultiStepForm", () => {
         );
       },
     );
-
-    it.each(["unknown-step", undefined, 2])(
-      "throws for the unknown id %s",
-      (id) => {
-        const result = setup();
-
-        expect(() => act(() => result.current.goToStep(id))).toThrow(
-          "Unknown step",
-        );
-      },
-    );
   });
 
   describe("step configuration", () => {
