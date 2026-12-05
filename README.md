@@ -73,7 +73,7 @@ Users should be able to:
 
 ### 🔗Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
+- Solution URL: [https://www.frontendmentor.io/solutions/accessible-multi-step-form-with-react-tailwind-vitest-and-playwright-hQD3bczS05](https://www.frontendmentor.io/solutions/accessible-multi-step-form-with-react-tailwind-vitest-and-playwright-hQD3bczS05)
 - Live Site URL: [https://berefire.github.io/multi-step-form/](https://berefire.github.io/multi-step-form/)
 
 ---
