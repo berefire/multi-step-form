@@ -188,6 +188,27 @@ describe("App", () => {
       screen.getByRole("checkbox", { name: new RegExp(online.name, "i") }),
     ).toBeChecked();
   });
+
+  it("always has a plan selected, so the plan step can't be submitted empty", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await fillPersonalInfo(user);
+    await clickNext(user);
+
+    const radios = screen.getAllByRole("radio");
+    expect(radios.filter((radio) => radio.checked)).toHaveLength(1);
+
+    // Clicking the selected plan again doesn't unselect it
+    const selected = radios.find((radio) => radio.checked);
+    await user.click(selected);
+    expect(selected).toBeChecked();
+
+    await clickNext(user);
+    expect(
+      screen.getByRole("heading", { name: "Pick add-ons" }),
+    ).toBeInTheDocument();
+  });
 });
 
 describe("App accessibility", () => {
